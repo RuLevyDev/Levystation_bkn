@@ -1,0 +1,49 @@
+﻿@Levistation_bkn.API_HostAddress = http://localhost:5287
+
+###
+POST {{Levistation_bkn.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "string@test.com",
+  "password": "testeo1"
+}
+
+###
+POST {{Levistation_bkn.API_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "token": "eyJh..."
+}
+
+###
+POST {{Levistation_bkn.API_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "test1",
+  "email": "string@test.com",
+  "password": "testeo1",
+  "tenantName": "Acme"
+}
+
+###
+POST {{Levistation_bkn.API_HostAddress}}/api/users/admin
+Authorization: Bearer <accessToken>
+Content-Type: application/json
+
+{
+  "name": "admin-created",
+  "email": "admin@organization.local",
+  "password": "StrongP@ss1",
+  "role": 1
+}
+
+###
+GET {{Levistation_bkn.API_HostAddress}}/api/users/admin
+Authorization: Bearer <accessToken>
+Accept: application/json
+
+###
+
